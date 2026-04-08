@@ -1,86 +1,84 @@
 .add-course-page {
-  animation: fadeIn 0.4s ease-out;
   max-width: 800px;
+  margin: 0 auto;
 }
 
 .form-container {
-  padding: 2.5rem;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
 }
 
 .admin-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .feedback-banner {
-  padding: 1rem 1.5rem;
+  padding: 16px 20px;
   border-radius: 8px;
-  margin-bottom: 2rem;
+  margin-bottom: 24px;
   font-weight: 500;
+  font-size: 0.95rem;
 }
 
 .feedback-banner.error {
-  background: rgba(239, 68, 68, 0.15);
-  border-left: 4px solid #ef4444;
-  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
 }
 
 .feedback-banner.success {
-  background: rgba(16, 185, 129, 0.15);
-  border-left: 4px solid #10b981;
-  color: #34d399;
+  background: rgba(47, 91, 255, 0.05);
+  border: 1px solid rgba(47, 91, 255, 0.2);
+  color: var(--accent-blue);
 }
 
 .input-hint {
   display: block;
-  margin-top: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
 }
 
 .admin-form .btn-primary {
-  margin-top: 1rem;
-  background: linear-gradient(135deg, #eab308, #ef4444);
+  margin-top: 16px;
   align-self: flex-start;
-  min-width: 200px;
-}
-
-.admin-form .btn-primary:hover {
-  background: linear-gradient(135deg, #facc15, #f87171);
-  box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+  min-width: 180px;
 }
 
 /* Days Toggle Group */
 .days-toggle-group {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 0.5rem;
+  margin-top: 8px;
 }
 
 .day-toggle-btn {
   flex: 1;
   min-width: 45px;
-  padding: 0.6rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-muted);
+  padding: 10px;
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   font-size: 0.85rem;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--transition-smooth);
   text-align: center;
 }
 
 .day-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-primary);
 }
 
 .day-toggle-btn.active {
-  background: #3b82f6;
-  color: white;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  border-color: var(--accent-blue);
 }
+

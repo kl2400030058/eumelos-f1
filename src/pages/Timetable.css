@@ -1,96 +1,110 @@
 .timetable-page {
-  animation: fadeIn 0.4s ease-out;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .timetable-grid {
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
 }
 
 .timetable-header {
   display: flex;
-  background: rgba(15, 23, 42, 0.9);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-section);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.time-col, .day-col {
+.time-col, .day-col, .time-header-col, .day-name-col {
   flex: 1;
-  padding: 1rem;
+  padding: 16px;
   text-align: center;
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 1px;
-  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
 }
 
-.time-col {
-  flex: 0 0 100px;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+.day-name-col, .day-label-cell {
+  flex: 0 0 120px;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-card);
 }
 
-.timetable-row {
-  display: flex;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.timetable-row:last-child {
-  border-bottom: none;
-}
-
-.time-cell {
-  flex: 0 0 100px;
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+.day-label-cell {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.time-header-col {
+  flex: 0 0 120px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-section);
+}
+
+.timetable-grid.horizontal-layout {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+}
+
+.timetable-grid.horizontal-layout .timetable-header,
+.timetable-grid.horizontal-layout .timetable-row {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.timetable-grid.horizontal-layout .timetable-row:last-child {
+  border-bottom: none;
 }
 
 .course-cell {
-  flex: 1;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 0.5rem;
-  min-height: 80px;
-}
-
-.course-cell:last-child {
-  border-right: none;
+  flex: 0 0 120px;
+  border-right: 1px solid var(--border-color);
+  padding: 12px;
+  min-height: 110px;
+  background: var(--bg-black);
 }
 
 .scheduled-course {
-  background: rgba(59, 130, 246, 0.2);
-  border-left: 3px solid #3b82f6;
-  padding: 0.75rem;
-  border-radius: 4px;
+  background: rgba(47, 91, 255, 0.1);
+  border: 1px solid rgba(47, 91, 255, 0.3);
+  padding: 12px;
+  border-radius: 8px;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.25rem;
-  transition: transform 0.2s;
+  gap: 4px;
+  transition: all var(--transition-smooth);
   cursor: pointer;
 }
 
 .scheduled-course:hover {
-  transform: scale(1.02);
-  background: rgba(59, 130, 246, 0.3);
+  transform: translateY(-2px);
+  background: rgba(47, 91, 255, 0.15);
+  border-color: var(--accent-blue);
 }
 
 .scheduled-course .course-name {
   font-weight: 600;
   font-size: 0.85rem;
-  color: #e2e8f0;
+  color: var(--text-primary);
   line-height: 1.2;
 }
 
 .scheduled-course .course-time {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .empty-cell {
@@ -105,3 +119,4 @@
     min-width: 800px;
   }
 }
+

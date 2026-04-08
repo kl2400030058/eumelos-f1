@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { useUser } from '../context/UserContext';
 import { getAllCourses, getAllStudents, deleteCourse } from '../api';
 import './AdminHome.css';
 
 const AdminHome = () => {
+  const { user } = useUser();
   const [metrics, setMetrics] = useState({ courses: 0, students: 0 });
   const [coursesList, setCoursesList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -48,8 +50,9 @@ const AdminHome = () => {
     <div className="admin-home">
       <div className="admin-banner glass-panel">
         <div className="banner-content">
-          <h1>Admin Overview</h1>
-          <p>System statistics and quick actions to manage UniSched.</p>
+          <h1>Welcome, {user?.name || 'Admin'}</h1>
+          <p>System statistics and quick actions to manage Eumelos.AI.</p>
+          {user?.extraId && <div className="id-badge">Employee ID: {user.extraId}</div>}
         </div>
         <div className="banner-icon">⚙️</div>
       </div>

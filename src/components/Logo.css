@@ -1,0 +1,50 @@
+.logo-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Outer Ring Animation */
+.outer-ring {
+  transform-origin: center;
+  animation: rotateLogo 12s linear infinite;
+}
+
+/* Inner Sphere Glow Animation */
+.inner-sphere {
+  animation: pulseLogo 4s ease-in-out infinite;
+}
+
+/* Harmonic Wave Animation */
+.wave-path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawWave 3s ease-in-out infinite alternate;
+}
+
+@keyframes rotateLogo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseLogo {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes drawWave {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.logo-container.animated {
+  filter: drop-shadow(0 0 12px rgba(47, 91, 255, 0.3));
+}
+

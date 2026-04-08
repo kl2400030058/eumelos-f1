@@ -207,3 +207,16 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.id-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 1px;
+}

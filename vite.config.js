@@ -10,7 +10,11 @@ export default defineConfig({
       '/course': 'http://localhost:8080',
       '/enrollment': 'http://localhost:8080',
       '/student': 'http://localhost:8080',
-      '/schedule': 'http://localhost:8080'
+      '/admin': 'http://localhost:8080',
+      '/schedule': 'http://localhost:8080',
+      '/oauth2': 'http://localhost:8080',
+      '/login/oauth2': 'http://localhost:8080'
     }
   }
-})
+}
+)

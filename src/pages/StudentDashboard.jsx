@@ -1,18 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
+import { useUser } from '../context/UserContext';
 import DashboardHome from './DashboardHome';
 import AvailableCourses from './AvailableCourses';
 import MyCourses from './MyCourses';
 import Timetable from './Timetable';
+import Logo from '../components/Logo';
 import './StudentDashboard.css';
 
 const StudentDashboard = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const studentName = localStorage.getItem('studentName') || 'Student';
+  const { user, logout } = useUser();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const studentName = user ? user.name : 'Student';
+
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+  const closeSidebar = () => setIsSidebarOpen(false);
 
   const handleLogout = () => {
-    localStorage.clear();
+    logout();
     navigate('/login');
   };
 
@@ -21,25 +28,28 @@ const StudentDashboard = () => {
   };
 
   return (
-    <div className="dashboard-layout">
-      {/* Sidebar Overlay for Mobile */}
-      <aside className="dashboard-sidebar glass-panel">
-        <div className="sidebar-header">
-          <h2>UniSched</h2>
+    <div className={`dashboard-layout ${isSidebarOpen ? 'sidebar-open' : ''}`}>
+      {/* Mobile Overlay */}
+      {isSidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
+
+      <aside className={`dashboard-sidebar glass-panel ${isSidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <Logo size={32} />
+          <h2 style={{ fontSize: '1.2rem' }}>Eumelos.AI</h2>
           <span className="role-badge">Student</span>
         </div>
 
         <nav className="sidebar-nav">
-          <Link to="/student" className={`nav-link ${location.pathname === '/student' ? 'active-link' : ''}`}>
+          <Link to="/student" onClick={closeSidebar} className={`nav-link ${location.pathname === '/student' ? 'active-link' : ''}`}>
             Dashboard Home
           </Link>
-          <Link to="/student/available-courses" className={`nav-link ${isActive('/student/available-courses')}`}>
+          <Link to="/student/available-courses" onClick={closeSidebar} className={`nav-link ${isActive('/student/available-courses')}`}>
             Available Courses
           </Link>
-          <Link to="/student/my-courses" className={`nav-link ${isActive('/student/my-courses')}`}>
+          <Link to="/student/my-courses" onClick={closeSidebar} className={`nav-link ${isActive('/student/my-courses')}`}>
             My Enrollments
           </Link>
-          <Link to="/student/timetable" className={`nav-link ${isActive('/student/timetable')}`}>
+          <Link to="/student/timetable" onClick={closeSidebar} className={`nav-link ${isActive('/student/timetable')}`}>
             Timetable
           </Link>
         </nav>
@@ -57,7 +67,13 @@ const StudentDashboard = () => {
 
       <main className="dashboard-main">
         <header className="mobile-header glass-panel">
-          <h2>UniSched</h2>
+          <button className="menu-toggle" onClick={toggleSidebar}>
+            {isSidebarOpen ? '✕' : '☰'}
+          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Logo size={24} />
+            <h2 style={{ margin: 0 }}>Eumelos.AI</h2>
+          </div>
         </header>
         <div className="content-area">
           <Routes>
