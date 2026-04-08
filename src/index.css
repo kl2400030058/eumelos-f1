@@ -1,22 +1,31 @@
+/*
+ * PURPOSE: Global design system and design tokens for Eumelos.AI, defining the "Premium Violet" visual identity.
+ * ALGORITHMS: CSS Variable injection for theme consistency; Backdrop-blur glassmorphism effects; Hardware-accelerated animations.
+ * PROS: Rapid UI development via utility classes; high-performance rendering; consistent branding across all portal modules.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  /* Eumelos — UI Design & Visual Architecture */
-  --bg-black: #000000;
+  /* Eumelos.AI — Premium Visual Architecture */
+  --bg-black: #050505;
   --bg-section: #0B0B0C;
-  --bg-card: #111113;
-  --border-color: #1C1C1E;
+  --bg-card: #121214;
+  --border-color: #1F1F22;
   
   --text-primary: #FFFFFF;
-  --text-secondary: #C0C0C0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
   
-  --accent-blue: #2F5BFF;
-  --accent-hover: #3A6BFF;
+  --accent-violet: #7C3AED;
+  --accent-hover: #8B5CF6;
+  --accent-glow: rgba(124, 58, 237, 0.15);
   
-  --font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --max-width: 1100px;
-  --section-spacing: 80px;
-  --grid-unit: 8px;
+  --font-main: 'Outfit', sans-serif;
+  --max-width: 1200px;
+  --section-spacing: 120px;
+  --grid-unit: 10px;
   
-  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -26,8 +35,11 @@
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-main);
   background: var(--bg-black);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
   color: var(--text-primary);
   min-height: 100vh;
   line-height: 1.6;
@@ -35,62 +47,89 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Layout System */
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 calc(var(--grid-unit) * 3);
+/* Glassmorphism System */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-.section {
-  padding: var(--section-spacing) 0;
+.glass-panel-heavy {
+  background: rgba(18, 18, 20, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Card Design */
+/* Layout & Alignment Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: calc(var(--grid-unit) * 3);
+}
+
+/* Card Refinement */
 .card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: calc(var(--grid-unit) * 3);
-  transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+  padding: calc(var(--grid-unit) * 4);
+  transition: all var(--transition-smooth);
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(47, 91, 255, 0.3);
+  transform: translateY(-6px);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 20px 40px -20px var(--accent-glow);
 }
 
-/* Button Design */
+/* Button & Interactive */
 .btn-primary {
-  background: var(--accent-blue);
+  background: linear-gradient(135deg, var(--accent-violet), var(--accent-hover));
   color: #FFFFFF;
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 14px 28px;
+  border-radius: 10px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background var(--transition-smooth), transform var(--transition-smooth);
-  font-family: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  transition: all var(--transition-smooth);
+  font-family: var(--font-main);
+  box-shadow: 0 4px 12px var(--accent-glow);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--accent-blue);
-  border: 1px solid var(--accent-blue);
+  color: var(--accent-violet);
+  border: 1px solid var(--accent-violet);
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-smooth);
-  font-family: inherit;
+  font-family: var(--font-main);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -118,8 +157,8 @@ input, select, textarea {
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 2px rgba(47, 91, 255, 0.2);
+  border-color: var(--accent-violet);
+  box-shadow: 0 0 0 2px var(--accent-glow);
 }
 
 /* Typography */

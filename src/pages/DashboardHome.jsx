@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { GraduationCap, BookOpen, Award, CheckCircle } from 'lucide-react';
 import { listEnrollments } from '../api';
 import { useUser } from '../context/UserContext';
 import './DashboardHome.css';
@@ -36,13 +37,15 @@ const DashboardHome = () => {
           <p>Here's an overview of your academic timetable and upcoming courses.</p>
         </div>
         <div className="banner-illustration">
-          🎓
+          <GraduationCap size={80} color="var(--accent-violet)" strokeWidth={1.5} />
         </div>
       </div>
 
       <div className="stats-grid">
         <div className="stat-card glass-panel">
-          <div className="stat-icon courses-icon">📚</div>
+          <div className="stat-icon courses-icon">
+            <BookOpen size={28} color="var(--accent-violet)" />
+          </div>
           <div className="stat-info">
             <h3>Enrolled Courses</h3>
             <p className="stat-number">{loading ? '-' : enrollments.length}</p>
@@ -50,7 +53,9 @@ const DashboardHome = () => {
         </div>
 
         <div className="stat-card glass-panel">
-          <div className="stat-icon credits-icon">⭐</div>
+          <div className="stat-icon credits-icon">
+            <Award size={28} color="#FBBF24" />
+          </div>
           <div className="stat-info">
             <h3>Total Credits</h3>
             <p className="stat-number">
@@ -75,7 +80,7 @@ const DashboardHome = () => {
               const course = enrollment.course || {};
               return (
                 <li key={index} className="activity-item">
-                  <div className="activity-icon">📘</div>
+                  <div className="activity-icon"><CheckCircle size={24} /></div>
                   <div className="activity-details">
                     <h4>{course.name}</h4>
                     <p>{course.facultyName} • {course.days} • {course.startTime?.substring(0, 5)}</p>

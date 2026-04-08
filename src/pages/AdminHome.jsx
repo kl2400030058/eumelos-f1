@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Settings, Users, ClipboardList, Activity } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { getAllCourses, getAllStudents, deleteCourse } from '../api';
 import './AdminHome.css';
@@ -54,14 +55,16 @@ const AdminHome = () => {
           <p>System statistics and quick actions to manage Eumelos.AI.</p>
           {user?.extraId && <div className="id-badge">Employee ID: {user.extraId}</div>}
         </div>
-        <div className="banner-icon">⚙️</div>
+        <div className="banner-icon">
+          <Settings size={48} color="var(--accent-violet)" />
+        </div>
       </div>
 
       <div className="admin-stats-grid">
         <div className="admin-stat-card glass-panel">
           <div className="stat-header">
             <h3>Registered Students</h3>
-            <span className="stat-icon users-icon">👥</span>
+            <Users size={20} color="var(--accent-violet)" />
           </div>
           <p className="admin-stat-number">{loading ? '-' : metrics.students}</p>
           <a href="/admin/students" className="stat-link">View all students →</a>
@@ -70,7 +73,7 @@ const AdminHome = () => {
         <div className="admin-stat-card glass-panel">
           <div className="stat-header">
             <h3>Total Courses</h3>
-            <span className="stat-icon catalog-icon">📋</span>
+            <ClipboardList size={20} color="var(--accent-violet)" />
           </div>
           <p className="admin-stat-number">{loading ? '-' : metrics.courses}</p>
           <a href="/admin/add-course" className="stat-link">Add new course →</a>
@@ -79,7 +82,7 @@ const AdminHome = () => {
         <div className="admin-stat-card glass-panel">
           <div className="stat-header">
             <h3>System Status</h3>
-            <span className="stat-icon status-icon">🟢</span>
+            <Activity size={20} color="#10B981" />
           </div>
           <p className="admin-stat-number text-success">Online</p>
           <span className="stat-link quiet-link">Connected to Spring Boot API</span>

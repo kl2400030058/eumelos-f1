@@ -1,3 +1,8 @@
+/**
+ * PURPOSE: Main entry point for the Eumelos.AI React application, managing global routing and auth-guarded access.
+ * ALGORITHMS: React Router V7 dynamic routing for SPA navigation; Conditional Higher-Order Component (PrivateRoute) for state-based auth protection.
+ * PROS: Secure navigation with automated redirects; Modularized layout for easy scalability; SEO-friendly semantic routing structure.
+ */
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { UserProvider, useUser } from './context/UserContext';
 import LoginPage from './pages/LoginPage';

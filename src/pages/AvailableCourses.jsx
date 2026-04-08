@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { User, Calendar, Clock } from 'lucide-react';
 import { getAllCourses, enrollCourse, checkScheduleConflict } from '../api';
 import { useUser } from '../context/UserContext';
 import './AvailableCourses.css';
@@ -20,6 +21,7 @@ const AvailableCourses = () => {
       const data = await getAllCourses();
       setCourses(data);
     } catch (err) {
+      console.error('Fetch error:', err);
       setError('Failed to fetch available courses');
     } finally {
       setLoading(false);
@@ -49,6 +51,7 @@ const AvailableCourses = () => {
       alert(`Success: ${result}`);
       
     } catch (err) {
+      console.error('Enroll error:', err);
       setError('Enrollment failed. Please try again.');
     } finally {
       setEnrollingMap({...enrollingMap, [course.id]: false});
@@ -81,16 +84,16 @@ const AvailableCourses = () => {
               
               <div className="course-details">
                 <div className="detail-row">
-                  <span className="icon">👨‍🏫</span>
+                  <User size={16} color="var(--accent-violet)" />
                   <span>{course.facultyName}</span>
                 </div>
                 <div className="detail-row">
-                  <span className="icon">📅</span>
+                  <Calendar size={16} color="var(--accent-violet)" />
                   <span>{course.days}</span>
                 </div>
                 <div className="detail-row">
-                  <span className="icon">⏰</span>
-                  <span>{course.startTime} - {course.endTime}</span>
+                  <Clock size={16} color="var(--accent-violet)" />
+                  <span>{course.startTime?.substring(0, 5)} - {course.endTime?.substring(0, 5)}</span>
                 </div>
               </div>
               

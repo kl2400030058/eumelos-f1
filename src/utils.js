@@ -1,6 +1,7 @@
 /**
- * Eumelos.AI - UI Utility Functions
- * These are shared helpers for the frontend dashboard components.
+ * PURPOSE: Shared utility functions for time formatting, scheduling calculations, and string manipulation in Eumelos.AI.
+ * ALGORITHMS: 24-to-12 hour conversion logic; Bitmask-to-array mapping for weekly schedule days; Interval overlapping algorithm for client-side conflict detection.
+ * PROS: Improved code reusability; Optimized conflict checking prior to server calls; consistent UI data presentation.
  */
 
 /**

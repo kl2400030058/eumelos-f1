@@ -35,7 +35,7 @@ const RegisterPage = () => {
   };
 
   const isAllowedEmail = (email) => {
-    return email.endsWith("@gmail.com") || email.endsWith("@kluniversity.in");
+    return email.endsWith("@gmail.com") || email.endsWith("@kluniversity.in") || email.endsWith("@eumelos.ai");
   };
 
   const handleRegister = async (e) => {
@@ -43,7 +43,7 @@ const RegisterPage = () => {
     setError('');
 
     if (!isAllowedEmail(formData.email)) {
-      setError('Only @gmail.com and @kluniversity.in emails are allowed');
+      setError('Only @gmail.com, @kluniversity.in, and @eumelos.ai emails are allowed');
       return;
     }
 

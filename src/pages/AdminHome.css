@@ -7,17 +7,17 @@
 
 .admin-banner {
   padding: 2.5rem 3rem;
-  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(239, 68, 68, 0.1));
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(79, 70, 229, 0.1));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-left: 4px solid #eab308;
+  border-left: 4px solid var(--accent-violet);
 }
 
 .admin-banner h1 {
   font-size: 2.25rem;
   margin-bottom: 0.5rem;
-  background: linear-gradient(to right, #facc15, #f87171);
+  background: linear-gradient(to right, #A78BFA, #7C3AED);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -29,9 +29,12 @@
 }
 
 .banner-icon {
-  font-size: 4rem;
-  opacity: 0.8;
-  animation: spinSlow 10s linear infinite;
+  filter: drop-shadow(0 0 20px var(--accent-glow));
+  opacity: 1;
+  animation: spinSlow 20s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @keyframes spinSlow {
@@ -109,12 +112,12 @@
 .stat-link {
   margin-top: auto;
   font-size: 0.9rem;
-  color: #eab308;
+  color: var(--accent-violet);
   font-weight: 500;
 }
 
 .stat-link:hover {
-  color: #facc15;
+  color: var(--accent-hover);
 }
 
 .quiet-link {
@@ -141,7 +144,7 @@
 }
 
 .btn-primary-sm {
-  background: #3b82f6;
+  background: var(--accent-violet);
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -152,7 +155,7 @@
 }
 
 .btn-primary-sm:hover {
-  background: #2563eb;
+  background: var(--accent-hover);
 }
 
 .table-responsive {
@@ -179,8 +182,8 @@
 }
 
 .badge-days {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  background: var(--accent-glow);
+  color: var(--accent-violet);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   font-family: monospace;

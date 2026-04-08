@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import AdminHome from './AdminHome';
@@ -64,7 +65,7 @@ const AdminDashboard = () => {
       <main className="dashboard-main">
         <header className="mobile-header glass-panel admin-mobile-header">
           <button className="menu-toggle" onClick={toggleSidebar}>
-            {isSidebarOpen ? '✕' : '☰'}
+            {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           <h2>Eumelos.AI Admin</h2>
         </header>

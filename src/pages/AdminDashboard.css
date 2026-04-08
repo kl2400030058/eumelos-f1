@@ -1,46 +1,17 @@
 @import './StudentDashboard.css';
 
-.admin-layout .admin-sidebar {
-  border-right: 1px solid var(--border-color);
-}
-
 .admin-badge {
-  background: rgba(47, 91, 255, 0.1);
-  color: var(--accent-blue);
-}
-
-.admin-sidebar .sidebar-header h2 {
-  color: var(--text-primary);
-  background: none;
-}
-
-
-.admin-sidebar .active-link {
-  background: rgba(47, 91, 255, 0.05);
-  color: var(--accent-blue);
-  border-left: none;
-}
-
-.admin-sidebar .active-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 16px;
-  right: 16px;
-  height: 2px;
-  background: var(--accent-blue);
-}
-
-.admin-sidebar .nav-link:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--accent-glow);
+  color: var(--accent-violet);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .admin-avatar {
-  background: var(--accent-blue);
-  box-shadow: none;
-}
-
-.admin-mobile-header {
-  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--accent-violet), #9333ea);
+  box-shadow: 0 4px 12px var(--accent-glow);
 }
 

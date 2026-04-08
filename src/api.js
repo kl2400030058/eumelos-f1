@@ -1,3 +1,8 @@
+/**
+ * PURPOSE: Centralized API communication layer for the Eumelos.AI portal, interfacing with the Spring Boot backend.
+ * ALGORITHMS: Asynchronous Fetch API for non-blocking network requests; Dynamic header injection for JWT state persistence.
+ * PROS: Secure token-based authentication; Centralized error handling for session expiration; Reusable request wrappers for cleaner components.
+ */
 const API_BASE = import.meta.env.VITE_API_BASE || ''; // Proxy handles routing in dev, .env handles prod
 
 

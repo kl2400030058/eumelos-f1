@@ -108,8 +108,11 @@
 }
 
 .font-mono {
-  font-family: 'Fira Code', monospace;
-  color: #fbbf24;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  color: var(--accent-violet);
+  background: var(--accent-glow);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .font-medium {
@@ -118,21 +121,24 @@
 }
 
 .data-table a {
-  color: #60a5fa;
+  color: var(--accent-violet);
+  text-decoration: none;
+  transition: color var(--transition-smooth);
 }
 
 .data-table a:hover {
-  color: #93c5fd;
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
 .badge-active {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }

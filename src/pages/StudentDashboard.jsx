@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import DashboardHome from './DashboardHome';
@@ -68,7 +69,7 @@ const StudentDashboard = () => {
       <main className="dashboard-main">
         <header className="mobile-header glass-panel">
           <button className="menu-toggle" onClick={toggleSidebar}>
-            {isSidebarOpen ? '✕' : '☰'}
+            {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Logo size={24} />
