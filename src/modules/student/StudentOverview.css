@@ -1,0 +1,179 @@
+/**
+ * PURPOSE: Student Summary Intelligence
+ * DESIGN: Content-density variation; Left-aligned typography; Production metrics.
+ */
+
+.student-base {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Greeting Block: Logical Spacing (32px from bottom) */
+.status-hero {
+  padding: var(--sp-xxl) 0;
+  border-bottom: 1px solid var(--border-standard);
+  margin-bottom: var(--sp-xxl);
+}
+
+.hero-copy h1 { font-size: 26px; font-weight: 600; color: var(--text-main); }
+.hero-copy span { color: var(--accent); }
+.hero-copy p { font-size: 14px; margin-top: var(--sp-sm); }
+
+/* Dashboard Metrics: Functional Variation (Cards aren't identical) */
+.dashboard-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-xxl);
+}
+
+.metric-tile {
+  flex: 1;
+  min-width: 260px;
+  padding: var(--sp-lg);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+}
+
+/* Variation: Highlight the "Credits" card as more important */
+.metric-tile.priority {
+  border-left: 3px solid var(--accent);
+}
+
+.tile-icon {
+  margin-bottom: var(--sp-md);
+  color: var(--text-muted);
+}
+
+.tile-content h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--sp-xs);
+}
+
+.tile-content strong {
+  font-size: 28px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Enrollment Digest: Dense Technical List */
+.enrollment-digest {
+  padding: var(--sp-xl);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+}
+
+.digest-header { margin-bottom: var(--sp-lg); }
+.digest-header h2 { font-size: 16px; color: var(--text-main); }
+
+.unit-set {
+  display: flex;
+  flex-direction: column;
+}
+
+.unit-card {
+  padding: var(--sp-md) 0;
+  border-bottom: 1px solid var(--border-standard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.unit-card:last-child { border-bottom: none; }
+
+.unit-info h5 { font-size: 14px; font-weight: 500; color: var(--text-main); }
+.unit-info span { font-size: 12px; color: var(--text-muted); }
+
+.unit-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success);
+  font-family: monospace;
+}
+/* Bento Grid Layout for 13-16" Screens */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--sp-xxl);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-main-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxl);
+}
+
+.grid-side-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  position: sticky;
+  top: 80px;
+}
+
+.side-card {
+  padding: var(--sp-lg);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+}
+
+.side-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--sp-md);
+  color: var(--text-main);
+}
+
+.action-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: var(--sp-sm);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.action-btn.outline {
+  background: transparent;
+  border: 1px solid var(--border-standard);
+}
+
+.action-btn:hover { opacity: 0.9; }
+
+.ann-item {
+  padding: var(--sp-sm) 0;
+  border-bottom: 1px solid var(--border-standard);
+}
+
+.ann-item:last-child { border-bottom: none; }
+
+.ann-date {
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.ann-item p {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--text-sub);
+}

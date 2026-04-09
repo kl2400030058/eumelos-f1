@@ -1,70 +1,90 @@
 /**
- * PURPOSE: Main entry point for the Eumelos.AI React application, managing global routing and auth-guarded access.
- * ALGORITHMS: React Router V7 dynamic routing for SPA navigation; Conditional Higher-Order Component (PrivateRoute) for state-based auth protection.
- * PROS: Secure navigation with automated redirects; Modularized layout for easy scalability; SEO-friendly semantic routing structure.
+ * Core Orchestrator: This module manages high-level routing, session validation, and layout distribution.
+ * Architecture: Modular feature structure; Context-driven state propagation.
  */
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { UserProvider, useUser } from './context/UserContext';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import AdminRegisterPage from './pages/AdminRegisterPage';
+import { UserProvider } from './context/UserProvider';
+import { useUser } from './context/UserContext';
+
+// Authentication Modules
+import LoginView from './modules/auth/LoginView';
+import StudentSignup from './modules/auth/StudentSignup';
+import AdminSignup from './modules/auth/AdminSignup';
+
+// Feature Modules
+import StudentPanel from './modules/student/StudentPanel';
+import AdminPanel from './modules/admin/AdminPanel';
+
+// Shared Components & Views
 import ApiDocs from './pages/ApiDocs';
-import StudentDashboard from './pages/StudentDashboard';
-import AdminDashboard from './pages/AdminDashboard';
 import NotFoundPage from './pages/NotFoundPage';
+
 import './index.css';
 
-const PrivateRoute = ({ children, role }) => {
+const GuardedRoute = ({ children, requiredRole }) => {
   const { user, loading } = useUser();
 
-  if (loading) return <div className="loader">Verifying session...</div>;
+  if (loading) return (
+    <div className="global-suspense">
+        <div className="spinner"></div>
+        <span>Synchronizing Session State...</span>
+    </div>
+  );
+  
   if (!user) return <Navigate to="/login" replace />;
-  if (role && user.role !== role) return <Navigate to="/" replace />;
+  if (requiredRole && user.role !== requiredRole) return <Navigate to="/" replace />;
 
   return children;
 };
 
-function AppContent() {
+function PortalController() {
   const { user } = useUser();
 
   return (
     <Router>
       <Routes>
-        {/* Public Routes */}
         <Route path="/" element={
-          user ? (user.role === 'ADMIN' ? <Navigate to="/admin" /> : <Navigate to="/student" />) : <Navigate to="/login" />
+          user ? (
+            user.role === 'ADMIN' ? <Navigate to="/admin" /> : <Navigate to="/student" />
+          ) : <Navigate to="/login" />
         } />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/admin/signup" element={<AdminRegisterPage />} />
+
+        {/* Identity & Access Management */}
+        <Route path="/login" element={<LoginView />} />
+        <Route path="/register" element={<StudentSignup />} />
+        <Route path="/admin/signup" element={<AdminSignup />} />
         <Route path="/api-docs" element={<ApiDocs />} />
 
-        {/* Student Routes */}
+        {/* Student Environment */}
         <Route path="/student/*" element={
-          <PrivateRoute role="STUDENT">
-            <StudentDashboard />
-          </PrivateRoute>
+          <GuardedRoute requiredRole="STUDENT">
+            <StudentPanel />
+          </GuardedRoute>
         } />
 
-        {/* Admin Routes */}
+        {/* Administrative Environment */}
         <Route path="/admin/*" element={
-          <PrivateRoute role="ADMIN">
-            <AdminDashboard />
-          </PrivateRoute>
+          <GuardedRoute requiredRole="ADMIN">
+            <AdminPanel />
+          </GuardedRoute>
         } />
 
-        {/* Catch-all 404 */}
+        {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
 }
 
+import { ThemeProvider } from './context/ThemeContext';
+
 function App() {
   return (
-    <UserProvider>
-      <AppContent />
-    </UserProvider>
+    <ThemeProvider>
+      <UserProvider>
+        <PortalController />
+      </UserProvider>
+    </ThemeProvider>
   );
 }
 

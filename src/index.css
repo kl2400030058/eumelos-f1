@@ -1,31 +1,74 @@
-/*
- * PURPOSE: Global design system and design tokens for Eumelos.AI, defining the "Premium Violet" visual identity.
- * ALGORITHMS: CSS Variable injection for theme consistency; Backdrop-blur glassmorphism effects; Hardware-accelerated animations.
- * PROS: Rapid UI development via utility classes; high-performance rendering; consistent branding across all portal modules.
+/**
+ * PURPOSE: Developer-Disciplined Design System (Eumelos v4)
+ * RULES: 8px Grid; Left-aligned gravity; Purposeful variations; Functional clarity.
  */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 
 :root {
-  /* Eumelos.AI — Premium Visual Architecture */
-  --bg-black: #050505;
-  --bg-section: #0B0B0C;
-  --bg-card: #121214;
-  --border-color: #1F1F22;
+  /* Light Theme (White + Simple Blue) */
+  --bg-core: #ffffff;
+  --bg-raised: #f8fafc;
+  --bg-input: #ffffff;
   
-  --text-primary: #FFFFFF;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --border-standard: #e2e8f0;
+  --border-focus: #cbd5e1;
   
-  --accent-violet: #7C3AED;
-  --accent-hover: #8B5CF6;
-  --accent-glow: rgba(124, 58, 237, 0.15);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #64748b;
   
-  --font-main: 'Outfit', sans-serif;
-  --max-width: 1200px;
-  --section-spacing: 120px;
-  --grid-unit: 10px;
+  --accent: #2563eb;         /* Simple Blue */
+  --danger: #ef4444;
+  --success: #10b981;
+
+  /* 8px Incremental Grid System */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+  --sp-xxl: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --font-main: 'Google Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark Theme (Simple Black + Light Blue) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-core: #000000;
+    --bg-raised: #111111;
+    --bg-input: #0a0a0a;
+    
+    --border-standard: #333333;
+    --border-focus: #555555;
+    
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+    
+    --accent: #60a5fa;       /* Light Blue */
+    --danger: #ef4444;
+    --success: #10b981;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-core: #000000;
+  --bg-raised: #111111;
+  --bg-input: #0a0a0a;
   
-  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --border-standard: #333333;
+  --border-focus: #555555;
+  
+  --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --accent: #60a5fa;       /* Light Blue */
+  --danger: #ef4444;
+  --success: #10b981;
 }
 
 * {
@@ -36,155 +79,103 @@
 
 body {
   font-family: var(--font-main);
-  background: var(--bg-black);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
-  color: var(--text-primary);
-  min-height: 100vh;
+  background-color: var(--bg-core);
+  color: var(--text-main);
   line-height: 1.6;
+  font-size: 16px; /* Increased base size */
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glassmorphism System */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+/* Functional Sections - Solid and Bordered */
+.section-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+  padding: var(--sp-xl); /* Balanced internal space */
 }
 
-.glass-panel-heavy {
-  background: rgba(18, 18, 20, 0.7);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
+/* Typography Hierarchy - Usability Driven */
+h1 { font-size: 28px; font-weight: 600; margin-bottom: var(--sp-md); line-height: 1.2; }
+h2 { font-size: 22px; font-weight: 600; margin-bottom: var(--sp-sm); }
+h3 { font-size: 18px; font-weight: 600; margin-bottom: var(--sp-sm); color: var(--text-sub); }
 
-/* Layout & Alignment Utilities */
-.flex-center {
+p { margin-bottom: var(--sp-md); color: var(--text-sub); }
+
+/* Form Engineering */
+.form-input-group {
+  margin-bottom: var(--sp-lg);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--sp-sm);
 }
 
-.flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.input-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-sub);
 }
 
-.grid-auto {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: calc(var(--grid-unit) * 3);
+.input-field {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-standard);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 16px;
+  transition: border-color 0.15s ease;
 }
 
-/* Card Refinement */
-.card {
-  padding: calc(var(--grid-unit) * 4);
-  transition: all var(--transition-smooth);
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(124, 58, 237, 0.3);
-  box-shadow: 0 20px 40px -20px var(--accent-glow);
+.input-help {
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
-/* Button & Interactive */
+/* Action Systems */
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-violet), var(--accent-hover));
-  color: #FFFFFF;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 16px;
   cursor: pointer;
-  transition: all var(--transition-smooth);
-  font-family: var(--font-main);
-  box-shadow: 0 4px 12px var(--accent-glow);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-sm);
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--accent-glow);
-  filter: brightness(1.1);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
+.btn-primary:hover { background: #2563eb; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-secondary {
   background: transparent;
-  color: var(--accent-violet);
-  border: 1px solid var(--accent-violet);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
+  color: var(--text-sub);
+  border: 1px solid var(--border-standard);
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-smooth);
-  font-family: var(--font-main);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
 }
 
-.btn-secondary:hover {
-  background: rgba(47, 91, 255, 0.05);
-  border-color: var(--accent-hover);
-  color: var(--accent-hover);
+.btn-secondary:hover { 
+  background: var(--border-standard); 
+  color: #fff;
 }
 
-/* Inputs */
-input, select, textarea {
-  width: 100%;
-  padding: 12px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+/* Layout Utilities */
+.flow-content > * + * {
+  margin-top: var(--sp-lg);
 }
 
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--accent-violet);
-  box-shadow: 0 0 0 2px var(--accent-glow);
+.stack-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
 }
-
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-p {
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-black);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
-}
-

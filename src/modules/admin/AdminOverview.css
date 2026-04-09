@@ -1,0 +1,145 @@
+/**
+ * PURPOSE: Core Administrative Intelligence
+ * DESIGN: Functional variation; Asymmetric summary grid; Logic-driven reading order.
+ */
+
+.overview-container {
+  max-width: 1100px;
+}
+
+/* Hero Section: Variable Spacing */
+.overview-hero {
+  padding: var(--sp-xxl) var(--sp-xl);
+  margin-bottom: var(--sp-xxl);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* Natural bottom alignment for headings */
+  border-bottom: 1px solid var(--border-standard);
+}
+
+.hero-text h1 {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: var(--sp-xs);
+}
+
+.hero-text p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.timestamp {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* Metric Display: Functional Asymmetry */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Primary vs Secondary metrics */
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-xxl);
+}
+
+.metric-primary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-lg);
+}
+
+.metric-card {
+  padding: var(--sp-lg);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+}
+
+.metric-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-md);
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.metric-meta {
+  margin-top: var(--sp-sm);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Indicator styles: Purposeful variations */
+.metric-status {
+  background: rgba(0, 0, 0, 0.2);
+  border-style: dashed; /* Visual reminder of "live" state vs "static" count */
+}
+
+/* Managed Roster Section */
+.resource-section {
+  padding: var(--sp-xl);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-md);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-xl);
+}
+
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resource-table th {
+  text-align: left;
+  padding: var(--sp-sm) var(--sp-md);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--bg-core); /* High physical contrast */
+}
+
+.resource-table td {
+  padding: var(--sp-md);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-standard);
+}
+
+.unit-label { font-weight: 600; color: #fff; }
+.unit-schedule { color: var(--text-muted); font-size: 12px; }
+
+.btn-record-action {
+  background: transparent;
+  border: 1px solid var(--border-standard);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-record-action:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+  .overview-hero { flex-direction: column; align-items: flex-start; gap: var(--sp-md); }
+}

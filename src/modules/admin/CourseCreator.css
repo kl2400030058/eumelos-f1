@@ -1,0 +1,81 @@
+/**
+ * PURPOSE: Course Publishing Interface
+ * DESIGN: Single-column solid card. Focus on data entry clarity.
+ */
+
+.creator-container {
+  max-width: 800px;
+}
+
+.creator-header {
+  margin-bottom: 32px;
+}
+
+.form-wrapper {
+  padding: 32px;
+  background: var(--bg-slate-900);
+  border: 1px solid var(--border-slate-700);
+  border-radius: var(--radius);
+}
+
+.creator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-split {
+  display: flex;
+  gap: 16px;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+/* Scheduling Visualizer */
+.scheduling-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day-node {
+  flex: 1;
+  min-width: 60px;
+  padding: 10px;
+  background: var(--bg-slate-950);
+  border: 1px solid var(--border-slate-700);
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.day-node.selected {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #fff;
+}
+
+.notification {
+  padding: 12px;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.notification.error { background: rgba(239, 68, 68, 0.1); color: var(--error-red); }
+.notification.success { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+@media (max-width: 600px) {
+  .input-split { flex-direction: column; }
+}

@@ -1,0 +1,98 @@
+/**
+ * PURPOSE: Weekly Academic Matrix (Timetable)
+ * DESIGN: Strict Grid; Day-column logic; High vertical contrast.
+ */
+
+.matrix-container {
+  max-width: 1200px;
+}
+
+.matrix-head {
+  margin-bottom: var(--sp-xxl);
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 Days: Mon-Sat */
+  gap: var(--sp-md);
+}
+
+.day-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.day-label {
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Variation: Highlight current day (e.g., Wednesday) naturally if we had the date logic */
+.day-column.is-today .day-label {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  min-height: 100px;
+}
+
+/* The Course Card in the Matrix */
+.matrix-card {
+  padding: var(--sp-md);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-sm);
+  transition: transform 0.1s;
+}
+
+.matrix-card:hover {
+  border-color: var(--accent);
+}
+
+.m-time {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: var(--sp-xs);
+}
+
+.m-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.m-loc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: var(--sp-xs);
+}
+
+.no-sessions {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--sp-xl) 0;
+  border: 1px dashed var(--border-standard);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1000px) {
+  .matrix-grid { grid-template-columns: 1fr; }
+  .day-column { margin-bottom: var(--sp-xl); }
+}

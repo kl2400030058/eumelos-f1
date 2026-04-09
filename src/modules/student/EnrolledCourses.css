@@ -1,0 +1,45 @@
+.enrollment-view {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.module-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.module-envelope {
+  padding: 1.75rem;
+  border-radius: 20px;
+}
+
+.envelope-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.state-chip {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #10b981;
+  color: white;
+}
+
+.envelope-contents {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.attribute small {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}

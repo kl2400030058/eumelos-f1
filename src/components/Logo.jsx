@@ -1,3 +1,8 @@
+/**
+ * PURPOSE: Institutional branding component representing Eumelos.AI.
+ * ALGORITHMS: Vector-based Lucide icon integration; Themed color mapping.
+ * PROS: Consistent branding across all modules; Lightweight and scalable.
+ */
 import React from 'react';
 import './Logo.css';
 
