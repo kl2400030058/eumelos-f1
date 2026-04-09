@@ -1,35 +1,30 @@
-# Eumelos.AI - Academic Management System
+# Eumelos Frontend 🎨
 
-Welcome to the future of university administration. **Eumelos.AI** is a high-performance, dark-themed portal designed for Eumelos University students and faculty.
+The React-based user interface for the Eumelos student portal. Designed with a clean, "college-friendly" aesthetic and optimized for laptop productivity.
 
-## ✨ Features
+## 🛠 Technology Stack
+- **Library**: React 18
+- **Build Tool**: Vite
+- **Styling**: Vanilla CSS (Custom System)
+- **Icons**: Lucide React
+- **Routing**: React Router DOM
 
-- **Intelligent Enrollment**: Real-time conflict checking for course registrations.
-- **Admin Command Center**: Complete student and catalog management with 4-digit employee ID security.
-- **Visual Timetable**: Dynamic horizontal schedule view.
-- **Glassmorphism UI**: Minimalist, state-of-the-art design tokens.
+## ✨ Project Highlights
+- **Dashboard Bento Layout**: Optimized for 13-16" screens with a multi-column "Bento" grid.
+- **Collapsible Sidebar**: Maximize workspace with a toggleable mini-sidebar.
+- **Student-Centric Language**: Replaced SaaS jargon with everyday college terminology (Home, My Schedule, Roll Number).
+- **Glassmorphism**: Premium blurred UI elements for a state-of-the-art feel.
 
-## 🚀 Quick Start (Frontend)
+## ⚙️ Setup & Installation
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-1.  **Installation**:
-    ```bash
-    npm install
-    ```
-
-2.  **Development**:
-    ```bash
-    npm run dev
-    ```
-
-The portal will be available at `http://localhost:5173`. Make sure the Spring Boot backend is running on port `8080`.
-
-## 📁 Repository Structure
-
-- `src/api.js`: Centralized Axios/Fetch wrapper with JWT handling.
-- `src/context/`: Global state management for authentication.
-- `src/pages/`: Dashboard and feature components.
-
----
-
-© 2026 Eumelos Team. All rights reserved.
+## 📡 Backend Integration
+The frontend is configured to proxy `/api` requests to `http://localhost:8080`. Ensure the backend service is running for the app to function correctly.
 "# eumelos-f1" 
